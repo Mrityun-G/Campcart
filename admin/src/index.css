@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import '@fontsource/anton/400.css';
+@import '@fontsource-variable/inter/index.css';
+
+/* Theme switch is driven by [data-theme] on <html>; Tailwind's dark: variant follows it. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * CampCart design tokens — "Maya Ross" palette: cream paper, cobalt accent, ink.
+ * Components use the semantic names (bg-paper, text-ink, border-line, ...) so light/dark
+ * swap in one place. Chart series colours were validated with the dataviz palette
+ * validator against the card surface in both modes (CVD ΔE ≥ 27, contrast ≥ 3:1).
+ */
+@theme {
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+
+  --color-paper: var(--cc-paper);
+  --color-surface: var(--cc-surface);
+  --color-sunken: var(--cc-sunken);
+  --color-ink: var(--cc-ink);
+  --color-ink-2: var(--cc-ink-2);
+  --color-ink-3: var(--cc-ink-3);
+  --color-line: var(--cc-line);
+  --color-line-strong: var(--cc-line-strong);
+  --color-cobalt: var(--cc-cobalt);
+  --color-cobalt-ink: var(--cc-cobalt-ink);
+  --color-cobalt-soft: var(--cc-cobalt-soft);
+  --color-on-ink: var(--cc-on-ink);
+  --color-success: var(--cc-success);
+  --color-success-soft: var(--cc-success-soft);
+  --color-warning: var(--cc-warning);
+  --color-warning-soft: var(--cc-warning-soft);
+  --color-danger: var(--cc-danger);
+  --color-danger-soft: var(--cc-danger-soft);
+  --color-series-1: var(--cc-series-1);
+  --color-series-2: var(--cc-series-2);
+}
+
+:root {
+  color-scheme: light;
+  --cc-paper: #f2f0eb;
+  --cc-surface: #fbfaf7;
+  --cc-sunken: #e9e6de;
+  --cc-ink: #0e0f12;
+  --cc-ink-2: #4f525b;
+  --cc-ink-3: #62656e;
+  --cc-line: #dcd8ce;
+  --cc-line-strong: #0e0f12;
+  --cc-cobalt: #1d3fd8;
+  --cc-cobalt-ink: #1d3fd8;
+  --cc-cobalt-soft: #e2e7fb;
+  --cc-on-ink: #f2f0eb;
+  --cc-success: #1b6e45;
+  --cc-success-soft: #dcefe4;
+  --cc-warning: #8a5a12;
+  --cc-warning-soft: #f6e9cf;
+  --cc-danger: #b3302a;
+  --cc-danger-soft: #f7dfdc;
+  /* charts */
+  --cc-series-1: #1d3fd8;
+  --cc-series-2: #d9622b;
+  --cc-grid: #e7e3da;
+  --cc-axis: #bdb8ac;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --cc-paper: #0e0f12;
+  --cc-surface: #17181d;
+  --cc-sunken: #202229;
+  --cc-ink: #f2f0eb;
+  --cc-ink-2: #b9bbc2;
+  --cc-ink-3: #9a9ca5;
+  --cc-line: #2c2e36;
+  --cc-line-strong: #f2f0eb;
+  --cc-cobalt: #4565ff;
+  --cc-cobalt-ink: #8da2ff;
+  --cc-cobalt-soft: #1b2350;
+  --cc-on-ink: #0e0f12;
+  --cc-success: #5ccf95;
+  --cc-success-soft: #123224;
+  --cc-warning: #e9b45c;
+  --cc-warning-soft: #3a2c12;
+  --cc-danger: #f37c70;
+  --cc-danger-soft: #3d1b18;
+  --cc-series-1: #6b86ff;
+  --cc-series-2: #e5743a;
+  --cc-grid: #26282f;
+  --cc-axis: #474a53;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    background: var(--cc-paper);
+    color: var(--cc-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--cc-cobalt);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--cc-cobalt);
+    color: #fff;
+  }
+  dialog::backdrop {
+    background: rgb(14 15 18 / 0.55);
+  }
+}
+
+@layer components {
+  /* Uppercase, tracked micro-label used across the editorial layout. */
+  .micro {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cc-ink-2);
+  }
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

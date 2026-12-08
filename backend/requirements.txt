@@ -1,0 +1,17 @@
+# CampCart API — runtime dependencies (pinned; tested on Python 3.12/3.13)
+fastapi==0.165.2
+starlette==1.10.0
+uvicorn[standard]==0.56.0
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.9
+pydantic==2.14.4
+pydantic-settings==2.16.4
+email-validator==2.4.0
+python-multipart==0.0.34
+PyJWT==2.15.1
+bcrypt==5.1.0
+cryptography==51.0.1
+PyOTP==2.12.4
+pillow==13.0.0
+httpx==0.29.0
+anyio==4.16.0
